@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sehat Family Clinic (Sample)</title>
+<meta name="claude:search" content="A five-page sample website for a fictional family clinic, with Home, About, Services, Doctors and Contact views. Teal and white design for showing clients.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5fafa;--ink:#10323a;--brand:#0a6c74;--on:#fff;--line:#c5dfe0;--sun:#ffd166;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c2026;--ink:#e3f3f3;--brand:#5cc6c9;--on:#062024;--line:#24474f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c2026;--ink:#e3f3f3;--brand:#5cc6c9;--on:#062024;--line:#24474f}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px 20px}
+header b{font-size:20px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:99px}
+nav a[aria-current]{background:var(--brand);color:var(--on);border-color:var(--brand)}
+h1{font-size:clamp(30px,8vw,48px);line-height:1.1;margin:24px 0 12px}
+h3{margin:0}
+ul{list-style:none;padding:0}
+li{padding:14px 0;border-bottom:1px solid var(--line)}
+.btn{display:inline-block;background:var(--brand);color:var(--on);padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600}
+.hours{border-left:6px solid var(--sun);padding-left:14px;margin-top:28px}
+section{display:none}
+section.on{display:block}
+footer{font-size:14px}
+</style>
+</head>
+<body>
+<header><b>Sehat Family Clinic</b>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="home"><h1>Care for your whole family, close to home</h1><p>General check-ups, child care and lab tests in one place.</p><a class="btn" href="#contact">Book an appointment</a><p class="hours"><b>Open Monday to Saturday</b><br>10 am to 2 pm and 5 pm to 9 pm</p></section>
+<section id="about"><h1>About us</h1><p>Sehat Family Clinic is a neighbourhood clinic where patients get time to explain their problem and leave knowing what to do next.</p><p>We keep fees clear and tell you when you need a specialist.</p></section>
+<section id="services"><h1>Services</h1><ul><li><h3>General consultation</h3>Fever, flu, stomach and everyday illness.</li><li><h3>Child health</h3>Growth checks and vaccination advice.</li><li><h3>Blood pressure and sugar</h3>Testing and regular follow-up.</li><li><h3>Lab sample collection</h3>Give your sample at the clinic.</li></ul></section>
+<section id="doctors"><h1>Our doctors</h1><ul><li><h3>Dr. Example One</h3>Family physician, morning clinic</li><li><h3>Dr. Example Two</h3>Child specialist, evening clinic</li></ul></section>
+<section id="contact"><h1>Contact us</h1><ul><li><h3>Address</h3>Shop 0, Sample Road, Your City</li><li><h3>Phone and WhatsApp</h3>0300 0000000</li></ul><p>Call or send a WhatsApp message with the patient’s name and preferred time.</p></section>
+</main>
+<footer>Sample website. The clinic, doctors and contact details are made up.</footer>
+<script>
+function show(){var id=location.hash.slice(1);if(!document.querySelector('section[id="'+id+'"]'))id='home';
+document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===id)});
+document.querySelectorAll('nav a').forEach(function(a){a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
